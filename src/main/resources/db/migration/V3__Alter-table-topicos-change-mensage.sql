@@ -1,0 +1,1 @@
+ALTER TABLE topicos CHANGE COLUMN mensage mensaje TEXT;
