@@ -20,7 +20,7 @@ public class TokenService {
         try {
             var algoritmo = Algorithm.HMAC256(secret);
             return JWT.create()
-                    .withIssuer("API voll.med")
+                    .withIssuer("API forohub")
                     .withSubject(usuario.getEmail())
                     .withExpiresAt(fechaExpiracion())
                     .sign(algoritmo);
@@ -35,7 +35,7 @@ public class TokenService {
         try {
             var algoritmo = Algorithm.HMAC256(secret);
             return JWT.require(algoritmo)
-                    .withIssuer("API voll.med")
+                    .withIssuer("API forohub")
                     .build()
                     .verify(tokenJWT)
                     .getSubject();
@@ -44,6 +44,6 @@ public class TokenService {
         }
     }
     private Instant fechaExpiracion() {
-        return LocalDateTime.now().plusHours(2).toInstant(ZoneOffset.of("-06:00"));
+        return LocalDateTime.now().plusHours(3).toInstant(ZoneOffset.of("-06:00"));
     }
 }
